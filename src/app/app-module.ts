@@ -5,15 +5,19 @@ import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { EmployeeList } from './employee-list/employee-list';
 import { provideHttpClient} from '@angular/common/http';
+import { CreateEmployee } from './create-employee/create-employee';
+import {FormsModule} from '@angular/forms';
 
 @NgModule({
   declarations: [
     App,
-    EmployeeList
+    EmployeeList,
+    CreateEmployee
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
