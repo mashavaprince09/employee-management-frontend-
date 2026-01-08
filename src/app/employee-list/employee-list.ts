@@ -30,5 +30,12 @@ export class EmployeeList implements OnInit{
     this.router.navigate(['update-employee',id]);
   }
 
+  deleteEmployee(id: number){
+  this.employeeService.deleteEmployee(id).subscribe(data => {
+    console.log(data);
+    this.getEmployees();
+  })
+  }
+
 
 }
