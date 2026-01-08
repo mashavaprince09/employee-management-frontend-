@@ -32,7 +32,7 @@ export class UpdateEmployee implements OnInit{
 
   onSubmit() {
     this.employeeService.updateEmployee(this.id, this.employee).subscribe({
-      next: (data) => this.goToEmployeeList(),
+      next: () => this.goToEmployeeList(),
       error: (error) => console.log(error)
     });
   }

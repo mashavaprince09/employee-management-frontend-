@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {Employee} from '../employee';
 import {EmployeeService} from '../employee-service';
 import {Router} from '@angular/router';
-import {ChangeDetectorRef} from '@angular/core';
 
 @Component({
   selector: 'app-create-employee',
@@ -13,7 +12,7 @@ import {ChangeDetectorRef} from '@angular/core';
 export class CreateEmployee implements OnInit{
   employee: Employee = new Employee();
 
-  constructor(private employeeService: EmployeeService, private router: Router, private cdr: ChangeDetectorRef) {
+  constructor(private employeeService: EmployeeService, private router: Router) {
   }
 
   ngOnInit():void{
