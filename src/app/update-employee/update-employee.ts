@@ -2,6 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {Employee} from '../employee';
 import {EmployeeService} from '../employee-service';
 import {ActivatedRoute, Router} from '@angular/router';
+import {ChangeDetectorRef} from '@angular/core';
 
 @Component({
   selector: 'app-update-employee',
@@ -10,27 +11,30 @@ import {ActivatedRoute, Router} from '@angular/router';
   styleUrl: './update-employee.css',
 })
 export class UpdateEmployee implements OnInit{
-  // @ts-ignore
   employee: Employee = new Employee();
-  // @ts-ignore
-  id: number;
+  id!: number;
 
   constructor(private employeeService: EmployeeService,
               private route: ActivatedRoute,
-              private router: Router) {
+              private router: Router,
+              private cdr: ChangeDetectorRef) {
   }
 
   ngOnInit(): void{
-    this.id = this.route.snapshot.params['id'];
-    this.employeeService.getEmployeeById(this.id).subscribe(data => {
-      this.employee = data;
-    }, error => console.log(error));
+    this.id = Number(this.route.snapshot.paramMap.get('id'));
+    this.employeeService.getEmployeeById(this.id).subscribe({
+      next: (data) => {this.employee = data;
+      this.cdr.detectChanges();
+      },
+      error: (error) => console.log(error)
+    })
   }
 
   onSubmit() {
-    this.employeeService.updateEmployee(this.id, this.employee).subscribe(data => {
-      this.goToEmployeeList();
-    }, error => console.log(error))
+    this.employeeService.updateEmployee(this.id, this.employee).subscribe({
+      next: (data) => this.goToEmployeeList(),
+      error: (error) => console.log(error)
+    });
   }
 
   goToEmployeeList(){
