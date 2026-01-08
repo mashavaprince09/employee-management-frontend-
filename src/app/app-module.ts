@@ -7,12 +7,14 @@ import { EmployeeList } from './employee-list/employee-list';
 import { provideHttpClient} from '@angular/common/http';
 import { CreateEmployee } from './create-employee/create-employee';
 import {FormsModule} from '@angular/forms';
+import { UpdateEmployee } from './update-employee/update-employee';
 
 @NgModule({
   declarations: [
     App,
     EmployeeList,
-    CreateEmployee
+    CreateEmployee,
+    UpdateEmployee
   ],
   imports: [
     BrowserModule,
