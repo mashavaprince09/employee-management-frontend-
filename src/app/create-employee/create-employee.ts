@@ -1,6 +1,5 @@
 import {Component, OnInit} from '@angular/core';
 import {Employee} from '../employee';
-import {Observable} from 'rxjs';
 import {EmployeeService} from '../employee-service';
 import {Router} from '@angular/router';
 
