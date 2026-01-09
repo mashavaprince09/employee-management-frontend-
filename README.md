@@ -34,7 +34,7 @@ A modern Angular 21 frontend application for employee management with full CRUD 
 
 1. Clone this repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/mashavaprince09/employee-management-rest-api-backend
    cd employee-frontend
    ```
 
